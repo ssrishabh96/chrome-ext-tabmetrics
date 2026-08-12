@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TabMetrics</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="tm-header">
+    <div class="tm-header-left">
+      <h1 class="tm-logo">
+        <span class="tm-logo-icon">📊</span>
+        TabMetrics
+      </h1>
+    </div>
+    <div class="tm-header-right">
+      <button class="tm-btn-icon" id="btn-settings" title="Settings" aria-label="Settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+      <button class="tm-btn-icon" id="btn-export" title="Export Data" aria-label="Export data">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Tracking Status Bar -->
+  <div class="tm-status-bar" id="status-bar">
+    <div class="tm-status-indicator" id="status-indicator"></div>
+    <span id="status-text">Tracking active</span>
+    <button class="tm-btn-sm" id="btn-toggle-tracking">Pause</button>
+  </div>
+
+  <!-- Tab Navigation -->
+  <nav class="tm-tabs" role="tablist">
+    <button class="tm-tab active" data-tab="today" role="tab" aria-selected="true">Today</button>
+    <button class="tm-tab" data-tab="week" role="tab" aria-selected="false">Week</button>
+    <button class="tm-tab" data-tab="month" role="tab" aria-selected="false">Month</button>
+    <button class="tm-tab" data-tab="insights" role="tab" aria-selected="false">Insights</button>
+  </nav>
+
+  <!-- Today Tab -->
+  <section class="tm-panel active" id="panel-today" role="tabpanel">
+    <!-- Summary Cards -->
+    <div class="tm-summary-grid">
+      <div class="tm-summary-card">
+        <div class="tm-summary-label">Total Time</div>
+        <div class="tm-summary-value" id="today-total-time">0m</div>
+      </div>
+      <div class="tm-summary-card">
+        <div class="tm-summary-label">Productive</div>
+        <div class="tm-summary-value tm-productive" id="today-productive-pct">0%</div>
+      </div>
+      <div class="tm-summary-card">
+        <div class="tm-summary-label">Sites</div>
+        <div class="tm-summary-value" id="today-site-count">0</div>
+      </div>
+      <div class="tm-summary-card">
+        <div class="tm-summary-label">Streak</div>
+        <div class="tm-summary-value" id="today-streak">0d</div>
+      </div>
+    </div>
+
+    <!-- Category Donut Chart -->
+    <div class="tm-chart-section">
+      <h3 class="tm-section-title">Time by Category</h3>
+      <div class="tm-donut-container">
+        <canvas id="donut-chart" width="200" height="200" aria-label="Category breakdown donut chart"></canvas>
+        <div class="tm-donut-center" id="donut-center">
+          <span class="tm-donut-center-value" id="donut-total">0h</span>
+          <span class="tm-donut-center-label">Total</span>
+        </div>
+      </div>
+      <div class="tm-legend" id="category-legend"></div>
+    </div>
+
+    <!-- Hourly Bar Chart -->
+    <div class="tm-chart-section">
+      <h3 class="tm-section-title">Activity Timeline</h3>
+      <canvas id="hourly-chart" width="340" height="120" aria-label="Hourly activity bar chart"></canvas>
+    </div>
+
+    <!-- Top Sites -->
+    <div class="tm-chart-section">
+      <h3 class="tm-section-title">Top Sites</h3>
+      <div class="tm-site-list" id="top-sites"></div>
+    </div>
+  </section>
+
+  <!-- Week Tab -->
+  <section class="tm-panel" id="panel-week" role="tabpanel">
+    <div class="tm-summary-grid">
+      <div class="tm-summary-card">
+        <div class="tm-summary-label">Week Total</div>
+        <div class="tm-summary-value" id="week-total-time">0h</div>
+      </div>
+      <div class="tm-summary-card">
+        <div class="tm-summary-label">Daily Avg</div>
+        <div class="tm-summary-value" id="week-daily-avg">0h</div>
+      </div>
+      <div class="tm-summary-card">
+        <div class="tm-summary-label">Productive</div>
+        <div class="tm-summary-value tm-productive" id="week-productive-pct">0%</div>
+      </div>
+      <div class="tm-summary-card">
+        <div class="tm-summary-label">Sites</div>
+        <div class="tm-summary-value" id="week-site-count">0</div>
+      </div>
+    </div>
+
+    <div class="tm-chart-section">
+      <h3 class="tm-section-title">Daily Usage</h3>
+      <canvas id="week-bar-chart" width="340" height="160" aria-label="Weekly daily usage bar chart"></canvas>
+    </div>
+
+    <div class="tm-chart-section">
+      <h3 class="tm-section-title">Category Breakdown</h3>
+      <div class="tm-stacked-bars" id="week-category-bars"></div>
+    </div>
+
+    <div class="tm-chart-section">
+      <h3 class="tm-section-title">Top Sites This Week</h3>
+      <div class="tm-site-list" id="week-top-sites"></div>
+    </div>
+  </section>
+
+  <!-- Month Tab -->
+  <section class="tm-panel" id="panel-month" role="tabpanel">
+    <div class="tm-summary-grid">
+      <div class="tm-summary-card">
+        <div class="tm-summary-label">Month Total</div>
+        <div class="tm-summary-value" id="month-total-time">0h</div>
+      </div>
+      <div class="tm-summary-card">
+        <div class="tm-summary-label">Daily Avg</div>
+        <div class="tm-summary-value" id="month-daily-avg">0h</div>
+      </div>
+      <div class="tm-summary-card">
+        <div class="tm-summary-label">Productive</div>
+        <div class="tm-summary-value tm-productive" id="month-productive-pct">0%</div>
+      </div>
+      <div class="tm-summary-card">
+        <div class="tm-summary-label">Sites</div>
+        <div class="tm-summary-value" id="month-site-count">0</div>
+      </div>
+    </div>
+
+    <div class="tm-chart-section">
+      <h3 class="tm-section-title">Daily Trend</h3>
+      <canvas id="month-line-chart" width="340" height="160" aria-label="Monthly daily trend line chart"></canvas>
+    </div>
+
+    <div class="tm-chart-section">
+      <h3 class="tm-section-title">Productivity Trend</h3>
+      <canvas id="month-productivity-chart" width="340" height="120" aria-label="Monthly productivity trend"></canvas>
+    </div>
+
+    <div class="tm-chart-section">
+      <h3 class="tm-section-title">Top Sites This Month</h3>
+      <div class="tm-site-list" id="month-top-sites"></div>
+    </div>
+  </section>
+
+  <!-- Insights Tab -->
+  <section class="tm-panel" id="panel-insights" role="tabpanel">
+    <div class="tm-insights-container" id="insights-container">
+      <div class="tm-insight-card">
+        <div class="tm-insight-icon">⏳</div>
+        <div class="tm-insight-text">Start browsing to generate insights about your usage patterns.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Settings Modal -->
+  <div class="tm-modal-overlay" id="settings-modal" hidden>
+    <div class="tm-modal">
+      <div class="tm-modal-header">
+        <h2>Settings</h2>
+        <button class="tm-btn-icon" id="btn-close-settings" aria-label="Close settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="tm-modal-body">
+        <div class="tm-setting-group">
+          <label class="tm-setting-label">Badge Display</label>
+          <select id="setting-badge-format" class="tm-select">
+            <option value="hours">Total Time</option>
+            <option value="productive">Productivity %</option>
+          </select>
+        </div>
+        <div class="tm-setting-group">
+          <label class="tm-setting-label">Show Badge</label>
+          <label class="tm-toggle">
+            <input type="checkbox" id="setting-show-badge" checked />
+            <span class="tm-toggle-slider"></span>
+          </label>
+        </div>
+        <div class="tm-setting-group">
+          <label class="tm-setting-label">Idle Timeout (seconds)</label>
+          <input type="number" id="setting-idle-threshold" class="tm-input" min="15" max="600" value="60" />
+        </div>
+        <div class="tm-setting-group">
+          <label class="tm-setting-label">Data Retention (days)</label>
+          <input type="number" id="setting-data-retention" class="tm-input" min="7" max="365" value="90" />
+        </div>
+        <div class="tm-setting-group">
+          <label class="tm-setting-label">Excluded Domains</label>
+          <div class="tm-excluded-list" id="excluded-list"></div>
+          <div class="tm-add-excluded">
+            <input type="text" id="input-exclude-domain" class="tm-input" placeholder="example.com" />
+            <button class="tm-btn-sm tm-btn-primary" id="btn-add-exclude">Add</button>
+          </div>
+        </div>
+        <div class="tm-setting-group tm-danger-zone">
+          <label class="tm-setting-label">Danger Zone</label>
+          <button class="tm-btn-danger" id="btn-clear-all-data">Clear All Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="engagement-tracker.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

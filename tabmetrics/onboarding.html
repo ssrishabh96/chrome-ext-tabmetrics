@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to TabMetrics</title>
+  <link rel="stylesheet" href="onboarding.css" />
+</head>
+<body>
+  <div class="ob-container">
+    <!-- Step 1: Welcome -->
+    <div class="ob-step active" id="step-1">
+      <div class="ob-hero">
+        <div class="ob-icon">📊</div>
+        <h1 class="ob-title">Welcome to TabMetrics</h1>
+        <p class="ob-subtitle">Understand how you spend your time online with beautiful analytics. Zero cloud, 100% private.</p>
+      </div>
+      <div class="ob-features">
+        <div class="ob-feature">
+          <span class="ob-feature-icon">⏱️</span>
+          <div>
+            <strong>Automatic Time Tracking</strong>
+            <p>Every website visit is tracked silently in the background. No manual input needed.</p>
+          </div>
+        </div>
+        <div class="ob-feature">
+          <span class="ob-feature-icon">📈</span>
+          <div>
+            <strong>Beautiful Analytics</strong>
+            <p>Daily, weekly, and monthly charts show your browsing patterns at a glance.</p>
+          </div>
+        </div>
+        <div class="ob-feature">
+          <span class="ob-feature-icon">🔒</span>
+          <div>
+            <strong>100% Private</strong>
+            <p>All data stays on your device. Nothing is ever sent to any server.</p>
+          </div>
+        </div>
+      </div>
+      <button class="ob-btn ob-btn-primary" id="btn-next-1">Get Started</button>
+    </div>
+
+    <!-- Step 2: How It Works -->
+    <div class="ob-step" id="step-2">
+      <div class="ob-hero">
+        <div class="ob-icon">⚡</div>
+        <h1 class="ob-title">How It Works</h1>
+      </div>
+      <div class="ob-features">
+        <div class="ob-feature">
+          <span class="ob-feature-icon">🏷️</span>
+          <div>
+            <strong>Smart Categories</strong>
+            <p>Websites are auto-classified as Social Media, Productivity, Development, Entertainment, and more.</p>
+          </div>
+        </div>
+        <div class="ob-feature">
+          <span class="ob-feature-icon">📊</span>
+          <div>
+            <strong>Productivity Score</strong>
+            <p>See what percentage of your time is productive vs. distracting — shown right on the badge.</p>
+          </div>
+        </div>
+        <div class="ob-feature">
+          <span class="ob-feature-icon">🔥</span>
+          <div>
+            <strong>Streaks & Insights</strong>
+            <p>Build daily streaks and get smart insights about your browsing habits.</p>
+          </div>
+        </div>
+      </div>
+      <button class="ob-btn ob-btn-primary" id="btn-next-2">Continue</button>
+    </div>
+
+    <!-- Step 3: Permissions -->
+    <div class="ob-step" id="step-3">
+      <div class="ob-hero">
+        <div class="ob-icon">🛡️</div>
+        <h1 class="ob-title">Permissions Explained</h1>
+        <p class="ob-subtitle">Here's exactly what TabMetrics needs and why.</p>
+      </div>
+      <div class="ob-permissions">
+        <div class="ob-permission">
+          <span class="ob-permission-icon">🔗</span>
+          <div>
+            <strong>Tabs</strong>
+            <p>Required to detect which website you're viewing. We only read the URL and title — never page content.</p>
+          </div>
+        </div>
+        <div class="ob-permission">
+          <span class="ob-permission-icon">💾</span>
+          <div>
+            <strong>Storage</strong>
+            <p>Used to store your browsing data locally on your device. Nothing leaves the browser.</p>
+          </div>
+        </div>
+        <div class="ob-permission">
+          <span class="ob-permission-icon">💤</span>
+          <div>
+            <strong>Idle Detection</strong>
+            <p>Detects when you step away so we don't count idle time as active browsing.</p>
+          </div>
+        </div>
+        <div class="ob-permission">
+          <span class="ob-permission-icon">⏰</span>
+          <div>
+            <strong>Alarms</strong>
+            <p>Periodically saves your data and updates the badge display.</p>
+          </div>
+        </div>
+      </div>
+      <button class="ob-btn ob-btn-primary" id="btn-finish">Start Tracking</button>
+      <p class="ob-footer-note">Click the 📊 icon in your toolbar or press <kbd>Ctrl+Shift+M</kbd> to open the dashboard.</p>
+    </div>
+
+    <!-- Progress dots -->
+    <div class="ob-dots">
+      <span class="ob-dot active" data-step="1"></span>
+      <span class="ob-dot" data-step="2"></span>
+      <span class="ob-dot" data-step="3"></span>
+    </div>
+  </div>
+
+  <script src="onboarding.js"></script>
+</body>
+</html>

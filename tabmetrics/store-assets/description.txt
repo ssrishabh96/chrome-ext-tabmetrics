@@ -1,0 +1,51 @@
+TabMetrics: Browser Usage Analytics
+
+Track how you spend time online with beautiful analytics. Automatic time tracking, smart categories, productivity scores, and daily insights — all 100% private.
+
+🚀 Stop guessing where your time goes. TabMetrics automatically tracks every website you visit and presents beautiful, actionable analytics right in Chrome's side panel.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ AUTOMATIC TIME TRACKING
+No buttons to click, no timers to start. TabMetrics silently tracks your browsing in the background. It knows when you're idle, when Chrome loses focus, and when you switch tabs — so your data is always accurate.
+
+📊 BEAUTIFUL ANALYTICS
+• Today: Real-time donut chart, hourly activity timeline, top sites
+• Week: 7-day usage bars, daily averages, category breakdowns
+• Month: 30-day trend line, productivity trend, comprehensive ranking
+• Insights: Smart tips based on your actual patterns
+
+🏷️ SMART CATEGORIES
+10 built-in categories with 100+ pre-classified domains. Every website is automatically tagged as Social Media, Productivity, Development, Entertainment, and more. Your productivity score updates in real-time.
+
+🔥 PRODUCTIVITY SCORING
+See exactly how productive your day is. The toolbar badge shows either your total browsing time or your productivity percentage — your choice. Green means you're focused, red means you're distracted.
+
+🎯 SMART INSIGHTS
+• "You're 82% productive today — crushing it!"
+• "YouTube accounts for 45% of your browsing (3h 12m)"
+• "You're browsing 30% more than your weekly average"
+• "7-day streak! Your longest is 14 days"
+
+⚙️ FULLY CUSTOMIZABLE
+• Exclude specific domains from tracking
+• Set idle timeout (15–600 seconds)
+• Configure data retention (7–365 days)
+• Choose badge format (time or productivity %)
+• Pause/resume tracking anytime
+
+🔒 100% PRIVATE
+All data stays on YOUR device. Zero network requests. No analytics tracking. No cloud. No account required. Your browsing data is nobody's business but yours.
+
+📤 EXPORT YOUR DATA
+Download your complete dataset as JSON anytime. You own your data — always.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+KEYBOARD SHORTCUT
+Ctrl+Shift+M (Cmd+Shift+M on Mac) — Open dashboard
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PRIVACY
+TabMetrics stores data ONLY in chrome.storage.local. No servers. No third-party services. No tracking of any kind. Read our full privacy policy for details.
